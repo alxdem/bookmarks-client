@@ -83,8 +83,15 @@ const bookmarkToResortData = (bookmarks: Bookmark[]): BookmarksSortRequest[] => 
     }))
 };
 
+const sortBookmarksByOrder = (bookmarks: Bookmark[]): Bookmark[] => {
+    return [...bookmarks].sort((a, b) =>
+        (a.order ?? 0) - (b.order ?? 0) || a.id.localeCompare(b.id)
+    );
+};
+
 export {
     setCatchError,
+    sortBookmarksByOrder,
     createOptionsFromCategories,
     checkLocalStorageArray,
     lSCategoryClear,
