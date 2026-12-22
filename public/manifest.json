@@ -21,6 +21,6 @@
     "https://*.supabase.co"
   ],
   "content_security_policy": {
-    "extension_pages": "script-src 'self' https://esm.sh; object-src 'self'"
+    "extension_pages": "script-src 'self'; object-src 'self'"
   }
 }
