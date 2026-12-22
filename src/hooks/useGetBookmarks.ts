@@ -9,7 +9,9 @@ const useGetBookmarks = () => {
 
     useEffect(() => {
         const fetchData = async () => {
-            const {data} = await supabase.from('bookmarks').select('*');
+            const {data} = await supabase.from('bookmarks').select('*')
+                .order('sort_order', {ascending: true})
+                .order('id', {ascending: true});
 
             const dataFormatted: Bookmark[] = data?.map(bookmark => ({
                 id: bookmark.id,

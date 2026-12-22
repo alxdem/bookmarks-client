@@ -49,7 +49,8 @@ const CardList = (): JSX.Element => {
 
         const oldIndex = items.findIndex(item => item.id === active.id);
         const newIndex = items.findIndex(item => item.id === over.id);
-        const newOrderItems = arrayMove(items, oldIndex, newIndex);
+        const newOrderItems = arrayMove(items, oldIndex, newIndex)
+            .map((item, index) => ({...item, order: index}));
 
         setItems(newOrderItems);
         await reorder(newOrderItems);
